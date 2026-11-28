@@ -1,0 +1,36 @@
+import requests
+import pandas as pd
+import os
+from dotenv import load_dotenv
+
+# Charge les variables du fichier .env
+load_dotenv()
+
+# Vérification absolue :
+api_token = os.getenv('ENTSOE_API_KEY')
+print(f" Vérification : {api_token}")
+
+# 1. Api link 
+url_api = "https://web-api.tp.entsoe.eu/api"
+
+# 2. API Request
+parametres_commande = {
+    'securityToken': api_token,  
+    'documentType': 'A44',                    
+    'in_Domain': '10YPL-MAC-C', 
+    'out_Domain': '10YPL-MAC-C',             
+    'periodStart': '202512312300',           
+    'periodEnd': '202601012300'               
+}
+
+# 3. Requête GET
+print(" Connexion au marché européen en cours...")
+reponse = requests.get(url_api, params=parametres_commande)
+
+# 4. Vérification
+if reponse.status_code == 200:
+    print(" Données du marché récupérées avec succès")
+    donnees_brutes = reponse.text
+    print(donnees_brutes[:1500])
+else:
+    print(f" Le serveur a refusé la commande. Code d'erreur : {reponse.status_code}")
