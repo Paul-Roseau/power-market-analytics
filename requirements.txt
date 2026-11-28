@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+# API ENTSO-E seulement (inutile avec les exports CSV)
+entsoe-py>=0.8

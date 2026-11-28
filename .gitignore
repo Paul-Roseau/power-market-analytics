@@ -1,0 +1,14 @@
+# Clés API ENTSO-E
+cle_api.txt
+.env
+
+# Exports ENTSO-E et sorties
+data/
+output/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
