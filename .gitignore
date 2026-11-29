@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Tableaux CSV régénérés par run_analysis.py (repris dans results.md)
+results/*.csv

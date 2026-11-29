@@ -31,6 +31,7 @@ power-market-analytics/
 ├── battery.py          # battery arbitrage models
 ├── analytics.py        # market indicators and chart
 ├── run_analysis.py     # command-line entry point
+├── results/            # Polish results: results.md and figures/
 ├── requirements.txt
 └── LICENSE
 ```
@@ -58,7 +59,25 @@ python run_analysis.py --csv PL data/<prices>.csv data/<generation>.csv --semain
 python run_analysis.py --zones ES PT --start 2026-01-01 --end 2026-09-01
 ```
 
-Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`). Tables and chart are written to `output/`.
+Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`). Tables, charts and a `results.md` report are written to `output/`; the Polish results in [`results/`](results) come from the first command with `--sortie results`.
+
+---
+
+## Key Results (Poland, 1 January to 26 May 2026)
+
+146 days of 15-minute day-ahead prices; full tables in [`results/results.md`](results/results.md).
+
+* **Negative prices**: 5.2% of the time, down to -490 €/MWh, for a mean price of 110.2 €/MWh and a mean daily spread of 177.9 €/MWh.
+* **Solar cannibalisation**: the solar capture rate falls from 103% in January to 40% in April, when solar output captured 33.3 €/MWh against a mean price of 83.0 €/MWh.
+* **Battery arbitrage (1 MW / 2 MWh)**: the first version earns 109.5 k€ per MW per year, annualised over the 146 days. Chronological order costs 1.6%, an 88% round-trip efficiency and a 15 €/MWh degradation cost bring revenue down to 81.9 k€, and up to two cycles a day lift it back to 91.9 k€ (1.6 cycles a day on average).
+
+On Sunday 10 May, the price stayed at or below zero from 10:15 to 16:45 while solar output peaked at 11.8 GW at noon:
+
+![Day-ahead price and solar generation in Poland, 9 to 12 May 2026](results/figures/PL_week.png)
+
+![Solar capture price and capture rate by month](results/figures/PL_capture.png)
+
+![Battery arbitrage revenue by scenario](results/figures/PL_battery.png)
 
 ---
 
