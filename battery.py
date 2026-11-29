@@ -97,13 +97,13 @@ def compare(prices_utc, tz, power_mw=1.0, energy_mwh=2.0, eta=0.88, deg=15.0):
     c = optimise(prices_utc, tz, power_mw, energy_mwh, eta=eta, deg=deg, max_cycles=2)
     days = len(v1)
     res = pd.DataFrame({
-        'scénario': ['1. Version 1 : sans ordre, sans pertes',
-                     '2. Ordre chronologique, 1 cycle par jour',
-                     '3. + rendement %.0f %% et usure %.0f €/MWh' % (eta * 100, deg),
-                     '4. + jusqu\'à 2 cycles par jour'],
-        'revenu total (€)': [v1.sum(), a['profit'].sum(), b['profit'].sum(), c['profit'].sum()],
-        'cycles par jour': [1.0, a['cycles'].mean(), b['cycles'].mean(), c['cycles'].mean()],
+        'scenario': ['1. Version 1: no order, no losses',
+                     '2. Chronological order, 1 cycle a day',
+                     '3. + %.0f%% efficiency, %.0f €/MWh degradation' % (eta * 100, deg),
+                     '4. + up to 2 cycles a day'],
+        'total revenue (€)': [v1.sum(), a['profit'].sum(), b['profit'].sum(), c['profit'].sum()],
+        'cycles per day': [1.0, a['cycles'].mean(), b['cycles'].mean(), c['cycles'].mean()],
     })
-    res['revenu annualisé par MW (k€)'] = res['revenu total (€)'] / days * 365 / power_mw / 1000
-    res['écart avec la version 1 (%)'] = (res['revenu total (€)'] / v1.sum() - 1) * 100
+    res['annualised revenue per MW (k€)'] = res['total revenue (€)'] / days * 365 / power_mw / 1000
+    res['vs version 1 (%)'] = (res['total revenue (€)'] / v1.sum() - 1) * 100
     return res, days
