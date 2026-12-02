@@ -68,6 +68,7 @@ def main():
     ap.add_argument('--energie', type=float, default=2.0, help='MWh')
     ap.add_argument('--rendement', type=float, default=0.88)
     ap.add_argument('--usure', type=float, default=15.0, help='€ par MWh restitué')
+    ap.add_argument('--durees', type=float, nargs='+', default=[1, 2, 4], help='Durées comparées, en heures')
     ap.add_argument('--semaine', nargs=2, metavar=('DEBUT', 'FIN'), help='Période du graphique prix/solaire')
     ap.add_argument('--sortie', default='output', help='Dossier des tableaux, graphiques et de results.md')
     args = ap.parse_args()
@@ -89,15 +90,23 @@ def main():
         res, days = battery.compare(p, tz, args.puissance, args.energie, args.rendement, args.usure)
         print(f'\nBatterie {args.puissance:g} MW / {args.energie:g} MWh sur {days} jours (plafond théorique, prix connus à l\'avance) :')
         print(res.to_string(index=False))
+        sens = battery.duration_sensitivity(p, tz, args.puissance, args.durees, args.rendement, args.usure)
+        print('\nSelon la durée de la batterie (scénario 4) :')
+        print(sens.to_string(index=False))
         cap = analytics.solar_capture(p, g, tz)
         st.to_csv(os.path.join(args.sortie, f'{zone}_prices.csv'))
         res.to_csv(os.path.join(args.sortie, f'{zone}_battery.csv'), index=False)
+        sens.to_csv(os.path.join(args.sortie, f'{zone}_battery_duration.csv'), index=False)
         analytics.chart_battery(res, f'Battery arbitrage revenue, {zone}, {args.puissance:g} MW / {args.energie:g} MWh',
                                 os.path.join(figures, f'{zone}_battery.png'))
         rapport += [f'## {zone}: {jour(debut)} to {jour(fin)}, {pas:.0f}-minute prices', '',
                     '### Prices', '', tableau_md(st.rename_axis('indicator').reset_index(name='value')), '',
                     f'### Battery over {days} days', '', tableau_md(res), '',
                     f'![Battery revenue](figures/{zone}_battery.png)', '']
+        analytics.chart_duration(sens, f'Battery revenue by duration, {zone}, {args.puissance:g} MW',
+                                 os.path.join(figures, f'{zone}_duration.png'))
+        rapport += ['### Battery duration (scenario 4)', '', tableau_md(sens), '',
+                    f'![Battery revenue by duration](figures/{zone}_duration.png)', '']
         if len(cap):
             print('\nSolaire, par mois :')
             print(cap.to_string())

@@ -146,3 +146,22 @@ def chart_battery(res, title, path):
     ax.set_title(title)
     fig.savefig(path, bbox_inches='tight')
     plt.close(fig)
+
+
+def chart_duration(sens, title, path):
+    """Revenu annualisé selon la durée de la batterie, par MW de puissance et par MWh de capacité."""
+    x = np.arange(len(sens))
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), gridspec_kw={'wspace': 0.3})
+    for ax, colonne, etiquette in [(axes[0], 'annualised revenue per MW (k€)', 'k€ per MW per year'),
+                                   (axes[1], 'annualised revenue per MWh (k€)', 'k€ per MWh per year')]:
+        valeurs = sens[colonne].to_numpy()
+        ax.bar(x, valeurs, width=0.55, color=VERT)
+        for xi, v in zip(x, valeurs):
+            ax.annotate(f'{v:.1f}', (xi, v), xytext=(0, 4), textcoords='offset points',
+                        ha='center', va='bottom', fontsize=9, color=ENCRE_2)
+        ax.set_xticks(x, [f'{d} h' for d in sens['duration (h)']])
+        ax.set_ylim(0, valeurs.max() * 1.15)
+        ax.set_ylabel(etiquette)
+    axes[0].set_title(title)
+    fig.savefig(path, bbox_inches='tight')
+    plt.close(fig)

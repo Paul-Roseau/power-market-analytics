@@ -107,3 +107,19 @@ def compare(prices_utc, tz, power_mw=1.0, energy_mwh=2.0, eta=0.88, deg=15.0):
     res['annualised revenue per MW (k€)'] = res['total revenue (€)'] / days * 365 / power_mw / 1000
     res['vs version 1 (%)'] = (res['total revenue (€)'] / v1.sum() - 1) * 100
     return res, days
+
+
+def duration_sensitivity(prices_utc, tz, power_mw=1.0, durations=(1, 2, 4), eta=0.88, deg=15.0, max_cycles=2):
+    """Revenu selon la durée de la batterie (énergie = puissance x durée), avec le modèle complet du scénario 4."""
+    lignes = []
+    for h in durations:
+        r = optimise(prices_utc, tz, power_mw, power_mw * h, eta=eta, deg=deg, max_cycles=max_cycles)
+        par_an = r['profit'].sum() / len(r) * 365
+        lignes.append({
+            'duration (h)': f'{h:g}',
+            'energy (MWh)': power_mw * h,
+            'cycles per day': r['cycles'].mean(),
+            'annualised revenue per MW (k€)': par_an / power_mw / 1000,
+            'annualised revenue per MWh (k€)': par_an / (power_mw * h) / 1000,
+        })
+    return pd.DataFrame(lignes)
