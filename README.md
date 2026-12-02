@@ -59,7 +59,7 @@ python run_analysis.py --csv PL data/<prices>.csv data/<generation>.csv --semain
 python run_analysis.py --zones ES PT --start 2026-01-01 --end 2026-09-01
 ```
 
-Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`). Tables, charts and a `results.md` report are written to `output/`; the Polish results in [`results/`](results) come from the first command with `--sortie results`.
+Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`), as are the durations compared (`--durees`, 1, 2 and 4 hours by default). Tables, charts and a `results.md` report are written to `output/`; the Polish results in [`results/`](results) come from the first command with `--sortie results`.
 
 ---
 
@@ -70,6 +70,7 @@ Battery size, efficiency and degradation cost are options (`--puissance`, `--ene
 * **Negative prices**: 5.2% of the time, down to -490 €/MWh, for a mean price of 110.2 €/MWh and a mean daily spread of 177.9 €/MWh.
 * **Solar cannibalisation**: the solar capture rate falls from 103% in January to 40% in April, when solar output captured 33.3 €/MWh against a mean price of 83.0 €/MWh.
 * **Battery arbitrage (1 MW / 2 MWh)**: the first version earns 109.5 k€ per MW per year, annualised over the 146 days. Chronological order costs 1.6%, an 88% round-trip efficiency and a 15 €/MWh degradation cost bring revenue down to 81.9 k€, and up to two cycles a day lift it back to 91.9 k€ (1.6 cycles a day on average).
+* **Battery duration**: with the same model, a 4-hour battery earns 144.0 k€ per MW per year against 91.9 k€ for 2 hours (+57%), but 36.0 k€ per MWh of capacity against 45.9 k€ (-22%); a 1-hour battery earns 52.9 k€.
 
 On Sunday 10 May, the price stayed at or below zero from 10:15 to 16:45 while solar output peaked at 11.8 GW at noon:
 
@@ -78,6 +79,8 @@ On Sunday 10 May, the price stayed at or below zero from 10:15 to 16:45 while so
 ![Solar capture price and capture rate by month](results/figures/PL_capture.png)
 
 ![Battery arbitrage revenue by scenario](results/figures/PL_battery.png)
+
+![Battery revenue by duration](results/figures/PL_duration.png)
 
 ---
 
