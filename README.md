@@ -142,6 +142,7 @@ power-market-analytics/
 ├── battery.py          # battery arbitrage models
 ├── analytics.py        # market indicators and charts
 ├── run_analysis.py     # command-line entry point
+├── test_battery.py     # tests of the battery models
 ├── results/            # Polish results: results.md and figures/
 ├── requirements.txt
 └── LICENSE
@@ -159,9 +160,15 @@ python run_analysis.py --csv PL data/<prices>.csv data/<generation>.csv --semain
 
 # API (Spain and Portugal)
 python run_analysis.py --zones ES PT --start 2026-01-01 --end 2026-09-01
+
+# Tests
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`), as are the durations compared (`--durees`, 1, 2 and 4 hours by default). Tables, charts and a `results.md` report are written to `output/`; the Polish results in [`results/`](results) come from the first command with `--sortie results`.
+
+The tests check the dynamic programme against an exhaustive search over every charge and discharge sequence on short days, the state of charge, the cycle limit, flat prices, and the upper bound given by version 1 without losses.
 
 ---
 
