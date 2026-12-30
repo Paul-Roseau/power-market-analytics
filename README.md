@@ -2,6 +2,7 @@
 ![pandas](https://img.shields.io/badge/pandas-2.1%2B-150458)
 ![Data](https://img.shields.io/badge/Data-ENTSO--E%20Transparency-2E7D32)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![tests](https://github.com/Paul-Roseau/power-market-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/Paul-Roseau/power-market-analytics/actions/workflows/tests.yml)
 
 # Power Market Analytics
 
@@ -170,7 +171,7 @@ python -m pytest
 
 Battery size, efficiency and degradation cost are options (`--puissance`, `--energie`, `--rendement`, `--usure`), as are the durations compared (`--durees`, 1, 2 and 4 hours by default). Tables, charts and a `results.md` report are written to `output/`; the Polish results in [`results/`](results) come from the first command with `--sortie results`.
 
-The tests check the dynamic programme against an exhaustive search over every charge and discharge sequence on short days, the state of charge, the cycle limit, flat prices, and the upper bound given by version 1 without losses. They also read small ENTSO-E exports written on the fly, across both clock changes (23- and 25-hour days at quarter-hour steps), and check the solar capture rate against a calculation done by hand over two days.
+The tests run on every push with GitHub Actions. They check the dynamic programme against an exhaustive search over every charge and discharge sequence on short days, the state of charge, the cycle limit, flat prices, and the upper bound given by version 1 without losses. They also read small ENTSO-E exports written on the fly, across both clock changes (23- and 25-hour days at quarter-hour steps), and check the solar capture rate against a calculation done by hand over two days.
 
 ---
 
